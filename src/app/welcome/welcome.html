@@ -38,9 +38,23 @@
 
 <!-- because Hot Module Replacement (HMR) is active on your dev server, Angular is downloading your @defer block dependencies immediately (eagerly) rather than waiting for their trigger conditions-->
 <!-- How to Test True Lazy Loading in Dev Mode: ng serve --no-hmr -->
-<!--@defer (on viewport) { -->
 
-@defer (on hover) {
+<!-- Lazy-loads this block only when it enters the user's visible viewport -->
+<!-- @defer (on viewport) {
+  <app-offer-preview />
+} @placeholder {
+  <p class="fallback">We might have an offer!</p>
+} -->
+
+<!-- Lazy-loads this block when the user hovers over the placeholder -->
+<!-- @defer (on hover) {
+  <app-offer-preview />
+} @placeholder {
+  <p class="fallback">We might have an offer!</p>
+} -->
+
+<!-- Prefetches bundle on hover; renders on click/focus interaction -->
+@defer (on interaction; prefetch on hover) {
   <app-offer-preview />
 } @placeholder {
   <p class="fallback">We might have an offer!</p>
